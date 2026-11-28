@@ -10,6 +10,17 @@ official Nutri-Score colours for grades.
 - `canvas/`: source of the Claude Design canvas with the five screens (Today, Library, Product
   sheet, Add a product, Treat earned). `canvas.json` is the index; each `.dc.html` is one screen.
 
+## Variations (in review)
+
+Three alternative directions, Today and Library each, in `canvas/Var*.dc.html`. `theme.ts` still
+implements the first (lime) look until one is picked.
+
+| | Primary | Ground | Style | Type |
+| --- | --- | --- | --- | --- |
+| A Violet | `#9D8CFF` | dark `#0E0D14` | soft, borderless, progress ring, 2-column tiles, floating pill nav | Sora, Inter |
+| B Tomato | `#FF5A36` | light `#F3EFE6` | hard edges, 2 px ink borders, offset shadows, uppercase | Archivo Black, Archivo, Space Mono |
+| C Cobalt | `#2B50FF` | light `#F4F6FB` | airy, soft shadows, serif display, centre add button | Instrument Serif, Instrument Sans |
+
 ## Tokens
 
 | Token | Value | Use |
