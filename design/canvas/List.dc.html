@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Good Plate: Shopping list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&family=Inter:wght@400..700&display=swap">
+<style>
+body{margin:0}
+button,input{font:inherit;color:inherit}
+input::placeholder{color:#A9A6BD;opacity:1}
+a{color:#F3F1FA}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0E0D14; color: #F3F1FA; font-family: 'Inter', system-ui, sans-serif; font-size: 15px; line-height: 1.35">
+<main style="box-sizing: border-box; padding: 48px 16px 0; display: flex; flex-direction: column; gap: 12px">
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-family: 'Sora', system-ui, sans-serif; font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em">Shopping list</h1>
+<div style="font-size: 14px; color: #A9A6BD">{{ doneCount }} of {{ total }} in the basket</div>
+</div>
+<a href="Library.dc.html" aria-label="Add from library" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: {{accent}}; color: #0E0D14; display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></a>
+</header>
+<sc-if value="{{ hasTodo }}" hint-placeholder-val="{{ true }}">
+<section style="background: #191724; border-radius: 24px; padding: 4px 16px">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{ todo }}" as="item" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 10px; min-height: 60px">
+<button role="checkbox" aria-checked="{{ item.aria }}" aria-label="{{ item.name }}" onClick="{{ item.toggle }}" style="flex: none; border: 0; background: none; width: 44px; height: 44px; margin-left: -8px; display: grid; place-items: center; cursor: pointer">
+<span style="box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; border: 2px solid {{ item.boxBorder }}; background: {{ item.boxBg }}; color: #0E0D14; display: grid; place-items: center">
+<sc-if value="{{ item.checked }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if>
+</span>
+</button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: {{ item.deco }}; color: {{ item.color }}">{{ item.name }}</div>
+<div style="font-size: 13px; color: #A9A6BD">{{ item.sub }}</div>
+</div>
+</li>
+</sc-for>
+</ul>
+</section>
+</sc-if>
+<sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}">
+<section style="background: #191724; border-radius: 24px; padding: 24px 16px; text-align: center; color: #A9A6BD">Everything is in the basket.</section>
+</sc-if>
+<sc-if value="{{ hasDone }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A9A6BD">In the basket</h2>
+<button onClick="{{ clearDone }}" style="border: 0; background: none; min-height: 44px; padding: 0 4px; font-weight: 700; color: {{accent}}; cursor: pointer">Clear ticked</button>
+</div>
+<section style="background: #191724; border-radius: 24px; padding: 4px 16px; margin-top: -8px">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{ done }}" as="item" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 10px; min-height: 60px">
+<button role="checkbox" aria-checked="{{ item.aria }}" aria-label="{{ item.name }}" onClick="{{ item.toggle }}" style="flex: none; border: 0; background: none; width: 44px; height: 44px; margin-left: -8px; display: grid; place-items: center; cursor: pointer">
+<span style="box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; border: 2px solid {{ item.boxBorder }}; background: {{ item.boxBg }}; color: #0E0D14; display: grid; place-items: center">
+<sc-if value="{{ item.checked }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if>
+</span>
+</button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: {{ item.deco }}; color: {{ item.color }}">{{ item.name }}</div>
+<div style="font-size: 13px; color: #A9A6BD">{{ item.sub }}</div>
+</div>
+</li>
+</sc-for>
+</ul>
+</section>
+</sc-if>
+</main>
+<nav aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 16px; box-sizing: border-box; height: 60px; padding: 6px; border-radius: 30px; background: #252236; border: 1px solid #2E2B40; display: flex; align-items: center; justify-content: space-between; gap: 6px">
+<a href="Library.dc.html" aria-label="Library" style="width: 56px; height: 48px; border-radius: 24px; color: #A9A6BD; display: grid; place-items: center; text-decoration: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"/><path d="M5 10l1.5 9h11L19 10"/><path d="M9 10l3-6 3 6"/></svg></a>
+<a href="Main.dc.html" aria-label="Today" style="width: 56px; height: 48px; border-radius: 24px; color: #A9A6BD; display: grid; place-items: center; text-decoration: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></a>
+<a href="List.dc.html" aria-current="page" style="flex: 1; height: 48px; border-radius: 24px; background: {{accent}}; color: #0E0D14; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-family: 'Sora', system-ui, sans-serif; font-weight: 700; font-size: 14px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.5 11h10l2-8H6.5"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>List</a>
+<a href="Add.dc.html" aria-label="Add" style="width: 56px; height: 48px; border-radius: 24px; color: #A9A6BD; display: grid; place-items: center; text-decoration: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9D8CFF","options":["#9D8CFF","#FF8FD0","#6FD6FF","#FFB86B"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { items: [
+{ id: 1, name: 'AH Kalkoenfilet', sub: 'AH · 125 gram', checked: false },
+{ id: 2, name: 'AH Volkoren havermout', sub: 'AH · 1000 gram', checked: false },
+{ id: 3, name: 'AH Scharreleieren', sub: 'AH · 636 gram', checked: false },
+{ id: 4, name: 'AH Zalmfilet', sub: 'AH · ca. 170 g', checked: false },
+{ id: 5, name: 'AH Spinazie', sub: 'AH · 200 g', checked: false },
+{ id: 6, name: 'AH Skyr IJslandse stijl', sub: 'AH · 500 gram', checked: true },
+{ id: 7, name: 'AH Cherrytomaten', sub: 'AH · 250 gram', checked: true }
+] };
+renderVals() {
+const accent = this.props.accent ?? '#9D8CFF';
+const view = this.state.items.map((it) => ({
+...it,
+aria: it.checked ? 'true' : 'false',
+boxBorder: it.checked ? accent : '#A9A6BD',
+boxBg: it.checked ? accent : 'transparent',
+deco: it.checked ? 'line-through' : 'none',
+color: it.checked ? '#A9A6BD' : '#F3F1FA',
+toggle: () => this.setState({ items: this.state.items.map((x) => (x.id === it.id ? { ...x, checked: !x.checked } : x)) })
+}));
+const todo = view.filter((it) => !it.checked);
+const done = view.filter((it) => it.checked);
+return {
+accent, todo, done,
+total: view.length, doneCount: done.length,
+hasTodo: todo.length > 0, hasDone: done.length > 0, allDone: view.length > 0 && todo.length === 0,
+clearDone: () => this.setState({ items: this.state.items.filter((x) => !x.checked) })
+};
+}
+}
+</script>
+</body>
+</html>

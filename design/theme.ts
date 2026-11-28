@@ -17,7 +17,7 @@ export const tokens = {
   muted: '#A9A6BD',
   accent: '#9D8CFF',
   onAccent: '#0E0D14',
-  treat: '#FFB86B',
+  treat: '#9D8CFF',
   good: '#7BE495',
   ok: '#F5C451',
   bad: '#FF8572',
