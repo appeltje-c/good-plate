@@ -2,31 +2,30 @@ import { createTheme } from '@mui/material/styles';
 import type { Grade } from '../src/types';
 
 /**
- * "Night shift": the dark Good Plate look drawn in design/canvas.
+ * Violet: the dark Good Plate look drawn in design/canvas.
  * Drop-in replacement for src/theme.ts (change the types import to './types').
- * Fonts: Bricolage Grotesque (display), DM Sans (text), DM Mono (numbers); see design/README.md.
+ * Fonts: Sora (headings, numbers) and Inter (text); see design/README.md.
  */
 export const tokens = {
-  ground: '#0C0E0B',
-  surface: '#161914',
-  raised: '#23281F',
-  bar: '#11140F',
-  line: '#2B3027',
-  lineStrong: '#3A4035',
-  text: '#F2F4EC',
-  muted: '#A7AD9A',
-  accent: '#C8F53C',
-  onAccent: '#10130A',
-  treat: '#FF9B6A',
+  ground: '#0E0D14',
+  surface: '#191724',
+  raised: '#252236',
+  bar: '#252236',
+  line: '#2E2B40',
+  lineStrong: '#3A3752',
+  text: '#F3F1FA',
+  muted: '#A9A6BD',
+  accent: '#9D8CFF',
+  onAccent: '#0E0D14',
+  treat: '#FFB86B',
   good: '#7BE495',
   ok: '#F5C451',
   bad: '#FF8572',
   star: '#FFD23F',
 } as const;
 
-const display = '"Bricolage Grotesque", "Inter", system-ui, sans-serif';
-const text = '"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-const mono = '"DM Mono", ui-monospace, "SF Mono", Menlo, monospace';
+const display = '"Sora", "Inter", system-ui, sans-serif';
+const text = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 const pill = 999;
 
 export const theme = createTheme({
@@ -49,37 +48,37 @@ export const theme = createTheme({
   shape: { borderRadius: 16 },
   typography: {
     fontFamily: text,
-    h1: { fontFamily: display, fontSize: '2rem', fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.03em' },
-    h2: { fontFamily: display, fontSize: '1.5rem', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.02em' },
-    h3: { fontFamily: display, fontSize: '1.125rem', fontWeight: 700, letterSpacing: '-0.01em' },
+    h1: { fontFamily: display, fontSize: '1.875rem', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.03em' },
+    h2: { fontFamily: display, fontSize: '1.375rem', fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.02em' },
+    h3: { fontFamily: display, fontSize: '1.0625rem', fontWeight: 700, letterSpacing: '-0.02em' },
     body1: { fontSize: '0.9375rem', lineHeight: 1.4 },
-    caption: { fontFamily: mono, fontSize: '0.75rem' },
-    overline: { fontFamily: mono, fontSize: '0.75rem', fontWeight: 400, letterSpacing: '0.08em' },
+    caption: { fontSize: '0.75rem' },
+    overline: { fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em' },
     button: { textTransform: 'none', fontWeight: 700 },
   },
   components: {
     MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
     MuiCard: {
       defaultProps: { variant: 'outlined' },
-      styleOverrides: { root: { borderRadius: 20, borderColor: tokens.line } },
+      styleOverrides: { root: { borderRadius: 24, border: 0 } },
     },
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
         root: { borderRadius: pill, minHeight: 44, paddingInline: 18 },
-        outlined: { borderColor: tokens.lineStrong, color: tokens.text },
+        outlined: { border: 0, backgroundColor: tokens.raised, color: tokens.text },
       },
     },
     MuiChip: {
       styleOverrides: {
         root: { fontWeight: 600, borderRadius: pill },
-        outlined: { borderColor: tokens.line },
-        sizeSmall: { fontFamily: mono, fontWeight: 400, fontSize: '0.6875rem' },
+        outlined: { border: 0, backgroundColor: tokens.raised },
+        sizeSmall: { fontWeight: 700, fontSize: '0.75rem' },
       },
     },
     MuiToggleButtonGroup: {
       styleOverrides: {
-        root: { padding: 4, gap: 4, borderRadius: pill, border: `1px solid ${tokens.line}`, backgroundColor: tokens.surface },
+        root: { padding: 4, gap: 4, borderRadius: pill, backgroundColor: tokens.surface },
         grouped: { border: 0, borderRadius: `${pill}px !important`, margin: 0 },
       },
     },
@@ -90,7 +89,7 @@ export const theme = createTheme({
           textTransform: 'none',
           fontWeight: 600,
           color: tokens.muted,
-          '&.Mui-selected, &.Mui-selected:hover': { backgroundColor: tokens.accent, color: tokens.onAccent, fontWeight: 700 },
+          '&.Mui-selected, &.Mui-selected:hover': { backgroundColor: tokens.raised, color: tokens.text, fontWeight: 700 },
         },
       },
     },
@@ -98,23 +97,26 @@ export const theme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: { borderRadius: 16, backgroundColor: tokens.surface },
-        notchedOutline: { borderColor: tokens.line },
+        notchedOutline: { borderColor: 'transparent' },
       },
     },
-    MuiBottomNavigation: { styleOverrides: { root: { height: 76, backgroundColor: tokens.bar, borderTop: `1px solid ${tokens.line}` } } },
+    MuiBottomNavigation: { styleOverrides: { root: { height: 60, padding: 6, gap: 6, backgroundColor: tokens.bar } } },
     MuiBottomNavigationAction: {
       styleOverrides: {
         root: {
           color: tokens.muted,
-          gap: 4,
-          '& .MuiSvgIcon-root': { width: 56, height: 30, padding: '4px 17px', borderRadius: 15, boxSizing: 'border-box' },
-          '&.Mui-selected': { color: tokens.text },
-          '&.Mui-selected .MuiSvgIcon-root': { backgroundColor: tokens.accent, color: tokens.onAccent },
+          borderRadius: 24,
+          flexDirection: 'row',
+          gap: 8,
+          minWidth: 72,
+          '&.Mui-selected': { backgroundColor: tokens.accent, color: tokens.onAccent },
+          '&:not(.Mui-selected)': { flex: '0 0 72px' },
+          '&:not(.Mui-selected) .MuiBottomNavigationAction-label': { display: 'none' },
         },
-        label: { fontSize: '0.75rem', fontWeight: 600, '&.Mui-selected': { fontSize: '0.75rem', fontWeight: 700 } },
+        label: { fontFamily: display, fontSize: '0.875rem', fontWeight: 700, '&.Mui-selected': { fontSize: '0.875rem' } },
       },
     },
-    MuiDrawer: { styleOverrides: { paper: { border: `1px solid ${tokens.line}` } } },
+    MuiDrawer: { styleOverrides: { paper: { backgroundColor: tokens.surface } } },
     MuiDialog: { styleOverrides: { paper: { borderRadius: 24 } } },
     MuiAppBar: { styleOverrides: { root: { backgroundColor: tokens.surface, backgroundImage: 'none' } } },
     MuiAlert: { styleOverrides: { root: { borderRadius: 16 } } },
