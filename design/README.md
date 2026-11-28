@@ -7,8 +7,10 @@ follows from one priority order:
    product and in every count, and the only value that is ever shown in solid red.
 2. **Sugar should stay low**, but normal intake is not life-threatening. It is shown, with a
    level, in a quiet style. It never goes red; at worst it is amber.
-3. **Carbs** are counted against a range (too low, OK, too much), in the same quiet style.
-4. **Protein is information only.** Show the amount; never colour it, never warn about it.
+3. **Protein is information only.** Show the amount; never colour it, never warn about it, and
+   give it no target.
+
+Carbs are not counted. They stay on the product as a label value only.
 
 This is a tracking aid, not medical advice. The limits below are general reference values; the
 user's own limit comes from their doctor and can be set on the targets screen.
@@ -58,7 +60,7 @@ tone, not lines.
 | muted | `#A9A6BD` | secondary text |
 | accent | `#9D8CFF` | primary actions, selection, good days, treat shelf (text on it `#0E0D14`) |
 | good | `#7BE495` on `#1B2A22` | OK |
-| careful | `#F5C451` on `#2E2716` | borderline, too low, and "too much" for sugar and carbs |
+| careful | `#F5C451` on `#2E2716` | borderline, and "too much" for sugar |
 | over | `#0E0D14` on solid `#FF8572` | saturated fat over the line or over its daily limit, nothing else |
 
 Shape: cards 24, hero cards 28, sheets 32, inputs 16, buttons and chips fully rounded. Touch
@@ -101,7 +103,7 @@ Cholesterol itself is not on EU labels, so saturated fat is the measure througho
 
 ## Feature: counting intake
 
-A fifth tab, **Count**, totals saturated fat, sugar and carbs for what was eaten.
+A fifth tab, **Count**, totals saturated fat, sugar and protein for what was eaten.
 
 ### Amounts
 
@@ -109,11 +111,11 @@ A fifth tab, **Count**, totals saturated fat, sugar and carbs for what was eaten
 - Each product has an optional **unit**: a name and a weight, e.g. "cracker = 10 g". Without a
   unit the amount is entered in grams. The unit is edited on the "How much?" sheet.
 - Contribution of an item = grams eaten x value per 100 g / 100, for saturated fat, sugar and
-  carbs. Grams eaten = units x unit weight.
+  protein. Grams eaten = units x unit weight.
 - **"How much?" sheet** (`Amount`): unit switch (the product's unit, or gram), a large stepper
   for the count, and "On top": other products eaten with it, each with its own stepper (the
   example is margarine and peanut butter on crackers). "Add another product" picks from the
-  library. "This adds to today" shows the combined saturated fat, sugar and carbs, live. The
+  library. "This adds to today" shows the combined saturated fat, sugar and protein, live. The
   button logs every line to the meal.
 - The sheet opens when a product is chosen for a meal, and when an item on the count is tapped.
 - The unit weights in the canvas (cracker 10 g, margarine 5 g, peanut butter 15 g) and the
@@ -123,17 +125,20 @@ A fifth tab, **Count**, totals saturated fat, sugar and carbs for what was eaten
 
 - Previous / next day arrows; Day / Week switch; a button to the targets.
 - **Saturated fat hero**: total, the daily limit, how much is left, a bar, and a status.
-- **Sugar** and **Carbs**: two smaller tiles with total, target, bar and status.
+- **Sugar**: a smaller tile with total, limit, bar and status.
+- **Protein**: a smaller tile with the total only, marked "for information".
 - **Eaten**: items grouped by meal. A group shows its totals (saturated fat first) and expands
   to its items; each item has a stepper to change the amount and shows its saturated fat.
 
 ### Status
 
-| Nutrient | Too low | OK | Too much |
-| --- | --- | --- | --- |
-| Saturated fat | never | total at or under the limit | total over the limit (solid red) |
-| Sugar | never | at or under the limit | over the limit (amber) |
-| Carbs | under "from" (amber) | within the range | over "to" (amber) |
+| Nutrient | OK | Too much |
+| --- | --- | --- |
+| Saturated fat | total at or under the limit | total over the limit (solid red) |
+| Sugar | at or under the limit | over the limit (amber) |
+| Protein | no status | no status |
+
+Nothing is ever "too low": less saturated fat and less sugar are always fine.
 
 All units of all items of the day count towards the day's totals.
 
@@ -141,7 +146,8 @@ All units of all items of the day count towards the day's totals.
 
 - Previous / next week arrows. One card per nutrient, saturated fat first.
 - Each card: seven bars (Monday to Sunday) with the value above each, a dashed line at the
-  limit (for carbs a band for the range), the **average per day** and its status.
+  limit, the **average per day** and its status. The protein card has neutral grey bars, no
+  line and no status.
 - Average = mean of the days that have at least one logged item. Days with nothing logged are
   left out and drawn as a flat stub. The current day counts with what is logged so far.
 - A bar is coloured by that day's status, using the table above.
@@ -154,30 +160,28 @@ All units of all items of the day count towards the day's totals.
   men, `- 161` instead of `+ 5` for women, times an activity factor (sedentary 1.2, light 1.375,
   moderate 1.55, very active 1.725). This formula and its factors were written from memory and
   not checked against a source here: verify before shipping.
-- **Advised targets** follow from the energy (9 kcal per g of fat, 4 kcal per g of carbs or
-  sugar):
+- **Advised targets** follow from the energy (9 kcal per g of fat, 4 kcal per g of sugar):
 
 | Target | Advice | Source |
 | --- | --- | --- |
 | Saturated fat, standard | at most 10% of energy | WHO, 2023 guideline |
 | Saturated fat, strict | at most 6% of energy | American Heart Association |
 | Sugar | at most 10% of energy | WHO, 2015 guideline (free sugars) |
-| Carbs | 45 to 60% of energy | EFSA dietary reference values |
 
 - Every target can be nudged with its stepper. A changed target shows "Back to advice".
 - Saturated fat has a Standard / Strict switch. Default for this app is **Strict**. The copy
   tells the user to ask their doctor which limit fits them.
 - Example in the canvas: man, 82 kg, 182 cm, 40, light activity gives 2,423 kcal: saturated fat
-  27 g standard or 16 g strict, sugar 61 g (set to 50 g by hand), carbs 273 to 364 g.
+  27 g standard or 16 g strict, sugar 61 g (set to 50 g by hand).
 - Labels give total sugars, the WHO limit is for free sugars, so the count runs high for dairy
   and fruit. That errs on the careful side.
 
 ### Data this needs
 
-- `Product`: `carbs` is already there; add `unit?: { name: string; grams: number }`.
+- `Product`: add `unit?: { name: string; grams: number }`.
 - `LogEntry`: add `grams: number` and `units?: number`.
 - A `profile` (gender, weight, height, age, activity) and `targets` (saturated fat max and
-  mode, sugar max, carbs from / to, each with an "overridden" flag) in the store.
+  mode, sugar max, each with an "overridden" flag) in the store.
 - A pure `intake` module next to `rules.ts`: contribution, day totals, status, week averages,
   advised targets. Unit-test it like `rules.ts`.
 
