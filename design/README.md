@@ -3,6 +3,17 @@
 Dark ink-violet ground, one violet accent (treats use it too), and the official
 Nutri-Score colours for grades. Soft and borderless: surfaces are separated by tone, not lines.
 
+## Implementing this
+
+1. Replace `src/theme.ts` with `theme.ts` from this folder (types import becomes `./types`) and
+   add the font link below to `index.html`.
+2. Rebuild each screen to match its `.dc.html` in `canvas/`. Those files are plain HTML with
+   inline styles, so sizes, radii, colours and copy can be read straight from them. The accent
+   appears as `{{accent}}`; it is `#9D8CFF`.
+3. Make the screen changes listed under "Beyond the theme" and build the shopping list.
+
+Product photos in the canvas are grey placeholder tiles; the app keeps its real photos.
+
 ## Files
 
 - `theme.ts`: the design as a React + MUI theme. Drop-in replacement for `src/theme.ts`
