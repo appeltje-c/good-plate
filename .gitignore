@@ -1,0 +1,12 @@
+node_modules
+dist
+dev-dist
+*.tsbuildinfo
+.DS_Store
+ios/App/App/public
+ios/App/Pods
+android/app/src/main/assets/public
+android/.gradle
+android/build
+android/app/build
+android/local.properties

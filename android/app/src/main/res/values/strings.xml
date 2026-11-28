@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Good Plate</string>
+    <string name="title_activity_main">Good Plate</string>
+    <string name="package_name">com.goodplate.app</string>
+    <string name="custom_url_scheme">com.goodplate.app</string>
+</resources>
